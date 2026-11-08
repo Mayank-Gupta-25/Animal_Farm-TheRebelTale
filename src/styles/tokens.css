@@ -1,0 +1,34 @@
+:root {
+  /* Master Specification Colour Palette */
+  --color-parchment: #F2E9D8;
+  --color-parchment-dim: #D8CEBC;
+  --color-forest: #294B35;
+  --color-barn: #9D4437;
+  --color-gold: #D5AA55;
+  --color-charcoal: #202421;
+  --color-brown: #302C27;
+
+  /* Semantic Surface & Text Tokens */
+  --color-bg-primary: #202421;
+  --color-bg-surface: #302C27;
+  --color-bg-elevated: #3A352F;
+  --color-text-primary: #F2E9D8;
+  --color-text-muted: #C2B8A6;
+  --color-accent-crimson: #9D4437;
+  --color-accent-amber: #D5AA55;
+  --color-accent-hay: #D5AA55;
+  --color-accent-slate: #294B35;
+  --color-border: rgba(242, 233, 216, 0.16);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, Cambria, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing & Layout */
+  --header-height: 4.5rem;
+  --max-content-width: 82rem;
+
+  /* Motion & Transitions */
+  --ease-dramatic: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,46 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+    background-color: var(--color-charcoal);
+    color: var(--color-parchment);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-serif-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .editorial-panel {
+    background-color: rgba(32, 36, 33, 0.92);
+    border: 1px solid rgba(242, 233, 216, 0.18);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .parchment-card {
+    background-color: #F2E9D8;
+    color: #202421;
+    border: 1px solid rgba(48, 44, 39, 0.2);
+  }
+}
