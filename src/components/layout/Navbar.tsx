@@ -10,6 +10,7 @@ import {
   Compass,
 } from 'lucide-react';
 import { useStoryStore } from '@/store/useStoryStore';
+import { useCompanionStore } from '@/store/useCompanionStore';
 import { FARM_ENVIRONMENT_PRESETS } from '@/data/farmStates';
 
 const MAIN_LINKS = [
@@ -41,6 +42,7 @@ export function Navbar() {
     toggleAudioMute,
     toggleReducedMotion,
   } = useStoryStore();
+  const toggleCompanion = useCompanionStore((s) => s.toggleCompanion);
 
   const activePreset =
     FARM_ENVIRONMENT_PRESETS[currentFarmState] ?? FARM_ENVIRONMENT_PRESETS.hope;
@@ -138,8 +140,18 @@ export function Navbar() {
         </Link>
       </nav>
 
-      {/* Utility Controls (Motion, Audio, Mobile Menu) */}
+      {/* Utility Controls (Companion, Motion, Audio, Mobile Menu) */}
       <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleCompanion}
+          title="Open The Reading Companion"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-gold/45 bg-brown text-gold hover:bg-gold hover:text-charcoal text-xs font-mono uppercase tracking-wider transition-colors"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Companion</span>
+        </button>
+
         <button
           type="button"
           onClick={toggleReducedMotion}

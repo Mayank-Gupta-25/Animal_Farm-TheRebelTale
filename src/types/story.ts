@@ -220,6 +220,7 @@ export interface StoryState {
   bookmarkedSections: string[];
   chapterQuizAnswers: Record<number, number>;
   isReadingMode: boolean;
+  paperTheme: 'dark' | 'parchment';
   isAudioMuted: boolean;
   isReducedMotion: boolean;
   qualityPreset: QualityPreset;
@@ -240,6 +241,7 @@ export interface StoryState {
   toggleSectionBookmark: (sectionKey: string) => void;
   recordChapterQuizAnswer: (chapterNumber: number, optionIndex: number) => void;
   toggleReadingMode: () => void;
+  setPaperTheme: (theme: 'dark' | 'parchment') => void;
   toggleAudioMute: () => void;
   toggleReducedMotion: () => void;
   setQualityPreset: (preset: QualityPreset) => void;

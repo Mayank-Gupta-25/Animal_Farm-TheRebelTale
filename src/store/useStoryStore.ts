@@ -30,6 +30,7 @@ export const useStoryStore = create<StoryState>()(
       bookmarkedSections: [],
       chapterQuizAnswers: {},
       isReadingMode: false,
+      paperTheme: 'dark',
       isAudioMuted: true,
       isReducedMotion: false,
       qualityPreset: 'high',
@@ -141,6 +142,9 @@ export const useStoryStore = create<StoryState>()(
       toggleReadingMode: () =>
         set((state) => ({ isReadingMode: !state.isReadingMode })),
 
+      setPaperTheme: (theme: 'dark' | 'parchment') =>
+        set({ paperTheme: theme }),
+
       toggleAudioMute: () =>
         set((state) => {
           const nextMuted = !state.isAudioMuted;
@@ -172,6 +176,7 @@ export const useStoryStore = create<StoryState>()(
         bookmarkedSections: state.bookmarkedSections,
         chapterQuizAnswers: state.chapterQuizAnswers,
         isReadingMode: state.isReadingMode,
+        paperTheme: state.paperTheme,
         isReducedMotion: state.isReducedMotion,
         qualityPreset: state.qualityPreset,
       }),

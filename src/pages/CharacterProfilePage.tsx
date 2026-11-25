@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   BookOpen,
   Compass,
+  MessageCircle,
   Play,
   Sparkles,
   Users,
@@ -12,12 +13,14 @@ import { CHARACTERS_DATA } from '@/data/charactersData';
 import { CharacterAnimState } from '@/types/story';
 import { CharacterStudioCanvas } from '@/three/Characters/CharacterStudioCanvas';
 import { useStoryStore } from '@/store/useStoryStore';
+import { useCompanionStore } from '@/store/useCompanionStore';
 import { Button } from '@/components/ui/Button';
 
 export function CharacterProfilePage() {
   const { characterId } = useParams<{ characterId: string }>();
   const navigate = useNavigate();
   const selectCharacter = useStoryStore((s) => s.selectCharacter);
+  const openCompanion = useCompanionStore((s) => s.openCompanion);
 
   const character =
     CHARACTERS_DATA.find((c) => c.id === characterId) ?? CHARACTERS_DATA[0];
@@ -45,10 +48,26 @@ export function CharacterProfilePage() {
           <span>Return to All 16 Character Profiles</span>
         </Link>
 
-        <Button variant="primary" size="sm" onClick={handleViewIn3DFarm}>
-          <Compass className="w-4 h-4" />
-          <span>Focus {character.name} in 3D Farm</span>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() =>
+              openCompanion({
+                featureMode: 'character-chat',
+                characterId: character.id,
+              })
+            }
+          >
+            <MessageCircle className="w-4 h-4 text-gold" />
+            <span>Chat with {character.name}</span>
+          </Button>
+
+          <Button variant="primary" size="sm" onClick={handleViewIn3DFarm}>
+            <Compass className="w-4 h-4" />
+            <span>Focus {character.name} in 3D Farm</span>
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

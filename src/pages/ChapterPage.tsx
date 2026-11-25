@@ -17,11 +17,15 @@ import {
   HelpCircle,
   Users,
   Film,
+  Sparkles,
 } from 'lucide-react';
 import { CHAPTERS } from '@/data/chapters';
 import { CHARACTERS_DATA } from '@/data/charactersData';
 import { CINEMATIC_EVENTS } from '@/data/cinematicEvents';
 import { useStoryStore } from '@/store/useStoryStore';
+import { useCompanionStore } from '@/store/useCompanionStore';
+import { SelectedPassageContext } from '@/types/companion';
+import { SelectionActionPopover } from '@/components/AICompanion/SelectionActionPopover';
 import { ChapterIllustration } from '@/components/ChapterReader/ChapterIllustration';
 import { Button } from '@/components/ui/Button';
 
@@ -35,6 +39,8 @@ export function ChapterPage() {
     bookmarkedSections,
     chapterQuizAnswers,
     isReadingMode,
+    paperTheme,
+    setPaperTheme,
     setCurrentChapter,
     toggleBookmark,
     toggleSectionBookmark,
@@ -44,9 +50,14 @@ export function ChapterPage() {
     startCinematic,
   } = useStoryStore();
 
+  const explainPassageInCompanion = useCompanionStore(
+    (s) => s.explainPassageInCompanion
+  );
+
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [paperTheme, setPaperTheme] = useState<'dark' | 'parchment'>('dark');
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [highlightedPassage, setHighlightedPassage] =
+    useState<SelectedPassageContext | null>(null);
 
   const chapter =
     CHAPTERS.find(
@@ -202,7 +213,7 @@ export function ChapterPage() {
             <button
               type="button"
               onClick={() =>
-                setPaperTheme((t) => (t === 'dark' ? 'parchment' : 'dark'))
+                setPaperTheme(paperTheme === 'dark' ? 'parchment' : 'dark')
               }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-brown text-parchment/80 hover:text-parchment text-xs font-mono transition-colors"
               title="Toggle Parchment or Dark Reader surface"
@@ -468,20 +479,44 @@ export function ChapterPage() {
                         {section.heading}
                       </h2>
 
-                      <button
-                        type="button"
-                        onClick={() => toggleSectionBookmark(section.id)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-mono border transition-colors ${
-                          isSecBookmarked
-                            ? 'bg-gold text-charcoal border-gold font-semibold'
-                            : isLightPaper
-                            ? 'border-charcoal/25 text-charcoal/70 hover:text-charcoal'
-                            : 'border-parchment/20 text-parchment/60 hover:text-parchment'
-                        }`}
-                      >
-                        <Bookmark className="w-3 h-3" />
-                        <span>{isSecBookmarked ? 'Saved' : 'Save Section'}</span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            void explainPassageInCompanion({
+                              text: section.paragraphs.join(' '),
+                              chapterNumber: chapter.number,
+                              chapterTitle: chapter.title,
+                              sectionId: section.id,
+                              sectionHeading: section.heading,
+                            })
+                          }
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-mono border transition-colors ${
+                            isLightPaper
+                              ? 'border-barn/40 bg-barn/10 text-barn hover:bg-barn hover:text-white'
+                              : 'border-gold/40 bg-gold/10 text-gold hover:bg-gold hover:text-charcoal'
+                          }`}
+                          title="Ask The Reading Companion to explain this scene"
+                        >
+                          <Sparkles className="w-3 h-3" />
+                          <span>Explain Scene</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => toggleSectionBookmark(section.id)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-mono border transition-colors ${
+                            isSecBookmarked
+                              ? 'bg-gold text-charcoal border-gold font-semibold'
+                              : isLightPaper
+                              ? 'border-charcoal/25 text-charcoal/70 hover:text-charcoal'
+                              : 'border-parchment/20 text-parchment/60 hover:text-parchment'
+                          }`}
+                        >
+                          <Bookmark className="w-3 h-3" />
+                          <span>{isSecBookmarked ? 'Saved' : 'Save Section'}</span>
+                        </button>
+                      </div>
                     </div>
 
                     {section.epigraph && (
@@ -496,20 +531,56 @@ export function ChapterPage() {
                       </blockquote>
                     )}
 
-                    <div className="space-y-4">
+                    <div
+                      className="space-y-4"
+                      onMouseUp={() => {
+                        const sel = window.getSelection()?.toString().trim();
+                        if (sel && sel.length >= 18) {
+                          setHighlightedPassage({
+                            text: sel.slice(0, 1200),
+                            chapterNumber: chapter.number,
+                            chapterTitle: chapter.title,
+                            sectionId: section.id,
+                            sectionHeading: section.heading,
+                          });
+                        }
+                      }}
+                    >
                       {section.paragraphs.map((para, pIdx) => (
-                        <p
-                          key={pIdx}
-                          className={`text-base sm:text-lg leading-[1.85] font-serif ${
-                            isLightPaper ? 'text-charcoal/95' : 'text-parchment/90'
-                          } ${
-                            secIndex === 0 && pIdx === 0
-                              ? 'first-letter:float-left first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:mr-3 first-letter:leading-none first-letter:text-barn'
-                              : ''
-                          }`}
-                        >
-                          {para}
-                        </p>
+                        <div key={pIdx} className="group relative">
+                          <p
+                            className={`text-base sm:text-lg leading-[1.85] font-serif ${
+                              isLightPaper ? 'text-charcoal/95' : 'text-parchment/90'
+                            } ${
+                              secIndex === 0 && pIdx === 0
+                                ? 'first-letter:float-left first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:mr-3 first-letter:leading-none first-letter:text-barn'
+                                : ''
+                            }`}
+                          >
+                            {para}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void explainPassageInCompanion({
+                                text: para,
+                                chapterNumber: chapter.number,
+                                chapterTitle: chapter.title,
+                                sectionId: section.id,
+                                sectionHeading: section.heading,
+                                paragraphIndex: pIdx + 1,
+                              })
+                            }
+                            className={`mt-1 inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 ${
+                              isLightPaper
+                                ? 'bg-charcoal/10 text-barn hover:bg-charcoal/20'
+                                : 'bg-brown text-gold hover:bg-gold hover:text-charcoal'
+                            }`}
+                          >
+                            <Sparkles className="w-2.5 h-2.5" />
+                            Explain ¶{pIdx + 1} in Companion
+                          </button>
+                        </div>
                       ))}
                     </div>
                   </section>
@@ -672,6 +743,12 @@ export function ChapterPage() {
           )}
         </nav>
       </div>
+
+      {/* Contextual Text Selection Action Popover */}
+      <SelectionActionPopover
+        passage={highlightedPassage}
+        onClear={() => setHighlightedPassage(null)}
+      />
     </div>
   );
 }

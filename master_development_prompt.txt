@@ -1,0 +1,661 @@
+# MASTER DEVELOPMENT PROMPT: Build an Intelligent AI Reading Companion
+
+You are a senior full-stack engineer, AI engineer, UI/UX designer, and software architect. Your task is to design, develop, and seamlessly integrate a sophisticated AI-powered Reading Companion into my existing book-reading website.
+
+This is not a standalone chatbot project. It must be implemented as a fully integrated feature of the existing application, respecting its current architecture, design language, routing, components, state management, backend conventions, and coding standards.
+
+Your goal is to create an immersive, intelligent, visually fascinating reading experience that helps readers understand, explore, analyze, and interact with books.
+
+---
+
+# 1. FIRST: UNDERSTAND THE EXISTING CODEBASE
+
+Before writing or modifying any code:
+
+1. Thoroughly inspect the entire repository.
+2. Identify the frontend and backend technologies.
+3. Understand the existing folder structure, routing system, component architecture, styling approach, and state management.
+4. Locate the book-reading interface and understand how chapters, paragraphs, and book content are currently rendered.
+5. Identify existing APIs, database schemas, authentication mechanisms, and reusable components.
+6. Inspect existing AI/LLM integrations, if any.
+7. Understand how the application currently stores user preferences and reading progress.
+
+Produce a concise implementation plan based on the actual codebase.
+
+IMPORTANT:
+- Do not assume any technology stack without inspecting the repository.
+- Do not create a second application or an independent frontend.
+- Do not introduce unnecessary dependencies.
+- Do not duplicate existing functionality.
+- Do not replace existing components merely to implement the chatbot.
+- Preserve the existing reading experience.
+- Reuse existing components, utilities, design tokens, and conventions wherever possible.
+
+After the inspection, proceed with implementation. Do not stop after generating a plan.
+
+# 2. PRODUCT VISION
+
+Build an AI Reading Companion that acts as an intelligent literary assistant.
+
+The assistant should understand:
+- The book currently being read.
+- Its chapters and events.
+- Characters and their relationships.
+- Important dialogues and incidents.
+- Themes, symbolism, and hidden meanings.
+- The reader's current chapter and reading progress.
+- The context of the ongoing conversation.
+
+It should help readers understand a book deeply without interrupting their reading experience.
+
+The initial implementation must work exceptionally well with George Orwell's Animal Farm, but the architecture must be reusable for other books added to the website in the future.
+
+Give the assistant an elegant identity. Use the name:
+
+**The Reading Companion**
+
+Suggested tagline:
+
+"Every story has another layer. Let's discover it."
+
+# 3. CORE USER INTERFACE AND EXPERIENCE
+
+The chatbot should feel like a natural extension of the existing reading interface.
+
+Design a premium, modern, literary-themed experience.
+
+## A. Floating AI Assistant
+
+Integrate an elegant floating AI assistant button into the reading interface.
+
+Requirements:
+- Positioned unobtrusively near the bottom-right corner.
+- Beautiful animated appearance.
+- Subtle glow or ambient animation.
+- Distinctive AI/sparkle/book-inspired identity.
+- Smooth opening and closing transitions.
+- Accessible on desktop and mobile.
+- Must not obstruct important reading content.
+
+When clicked, open a sophisticated conversational panel.
+
+## B. Chat Interface
+
+Create a polished chat interface featuring:
+
+- Assistant avatar and identity.
+- Conversation history.
+- User and assistant message bubbles.
+- Typing/thinking animation.
+- Streaming AI responses, if supported by the existing stack.
+- Markdown rendering.
+- Proper formatting for headings, lists, quotations, and code-free explanations.
+- Chapter references and source citations.
+- Copy response functionality.
+- Regenerate response functionality.
+- Clear conversation functionality.
+- Suggested follow-up questions.
+- Input field with send button.
+- Enter-to-send functionality and Shift+Enter for new lines.
+- Loading, empty, error, and retry states.
+
+The interface should feel like a premium AI product, not a generic support widget.
+
+Ensure proper responsive behavior.
+
+# 4. INTELLIGENT READING CAPABILITIES
+
+Implement the following capabilities as integrated assistant features.
+
+## FEATURE 1: ASK ANYTHING ABOUT THE BOOK
+
+Readers should be able to ask arbitrary questions about the currently selected book.
+
+Examples for Animal Farm:
+
+- Why did Napoleon expel Snowball?
+- Why did the animals rebel against Mr. Jones?
+- What was the purpose of the windmill?
+- Why did Napoleon take the puppies away?
+- Why did the pigs start behaving like humans?
+- What happened to Boxer?
+- What is the significance of the ending?
+
+The assistant must provide:
+- Accurate explanations.
+- Relevant historical/story context where appropriate.
+- Simple and understandable language.
+- Relevant chapter references.
+- Follow-up suggestions.
+
+Answers must be grounded in the actual book content.
+
+Avoid hallucinating events, characters, or dialogues.
+
+## FEATURE 2: EXPLAIN THIS SCENE
+
+This feature is particularly important.
+
+Integrate an interaction with the existing reading interface that allows readers to select a paragraph or passage and choose:
+
+"Explain this passage"
+
+The assistant should explain:
+
+1. What is happening?
+2. Who is involved?
+3. Why is this happening?
+4. What does the passage mean?
+5. Why is this passage important?
+6. Is there any hidden symbolism or deeper interpretation?
+
+Provide explanations in simple English by default.
+
+The selected passage must automatically become contextual information for the chatbot.
+
+Do not force users to copy and paste passages manually.
+
+If the existing reader supports text selection, integrate with it. Otherwise, implement a suitable contextual action without interfering with reading controls.
+
+## FEATURE 3: CHARACTER EXPLORER
+
+Allow users to explore individual characters.
+
+For Animal Farm, support:
+
+- Napoleon
+- Snowball
+- Boxer
+- Clover
+- Benjamin
+- Squealer
+- Old Major
+- Mollie
+- Moses
+- Mr. Jones
+- Mr. Frederick
+- Mr. Pilkington
+
+For every character, provide:
+
+- Character description.
+- Personality traits.
+- Motivations.
+- Relationships with other characters.
+- Important incidents.
+- Role in the story.
+- Symbolic or allegorical significance.
+
+Allow readers to ask follow-up questions about the selected character.
+
+Use actual book evidence when generating explanations.
+
+## FEATURE 4: CHAT WITH CHARACTERS
+
+Create an interactive fictional character conversation mode.
+
+Readers should be able to select a character and converse with them.
+
+Example:
+
+Reader: "Boxer, why do you always work so hard?"
+
+Boxer: "I believe that if we all work harder, our farm will become a better place for everyone."
+
+Character personalities must be based on the actual novel.
+
+Implement distinct personalities:
+
+- Napoleon: Authoritative, manipulative, power-oriented.
+- Snowball: Intelligent, energetic, idealistic, and progressive.
+- Boxer: Hardworking, loyal, trusting, and innocent.
+- Benjamin: Cynical, observant, skeptical, and reserved.
+- Squealer: Persuasive, manipulative, and skilled at propaganda.
+- Clover: Caring, compassionate, and concerned about other animals.
+
+Requirements:
+- The assistant must stay in character.
+- Responses should reflect the character's knowledge and personality.
+- Do not invent events that contradict the book.
+- Clearly identify these as fictional character interpretations, not authentic dialogue from Orwell.
+- Support switching between characters.
+- Maintain separate character conversation contexts.
+
+## FEATURE 5: SPOILER-FREE READING MODE
+
+Implement three reading modes:
+
+1. Spoiler-Free Mode
+2. Full Book Mode
+3. Current Chapter Mode
+
+In Spoiler-Free Mode:
+- The assistant must only use information available up to the reader's current reading position.
+- Never reveal future events.
+- Never reveal character fates prematurely.
+- Never include future chapter information in suggested questions.
+- Apply restrictions to character exploration and character conversations as well.
+
+In Current Chapter Mode:
+- Restrict answers to the selected chapter.
+
+In Full Book Mode:
+- Allow discussion of the entire novel, including the ending.
+
+The reading mode must be clearly visible and easy to change.
+
+This feature is essential, not optional.
+
+## FEATURE 6: HIDDEN MEANING AND SYMBOLISM
+
+Animal Farm is an allegorical novel.
+
+Help readers understand its deeper meaning.
+
+Examples:
+- What does the farm represent?
+- What does the windmill symbolize?
+- What does Boxer represent?
+- What is the significance of the Seven Commandments?
+- What does the transformation of pigs into human-like figures represent?
+- How does Orwell portray propaganda and political manipulation?
+
+Provide both:
+- Literal explanation.
+- Deeper literary interpretation.
+
+Clearly distinguish interpretations from explicitly stated facts in the book.
+
+## FEATURE 7: STORY TIMELINE AND EVENT EXPLORER
+
+Allow readers to explore the chronological sequence of events.
+
+For Animal Farm, cover:
+- Old Major's speech.
+- The rebellion.
+- Establishment of Animalism.
+- Napoleon and Snowball's rivalry.
+- Windmill proposal.
+- Snowball's expulsion.
+- Windmill construction and destruction.
+- Hens' rebellion.
+- The executions.
+- Boxer's betrayal.
+- Final transformation of the farm.
+
+Allow questions such as:
+- What happened after Snowball was expelled?
+- Why did the windmill collapse?
+- What caused the hens to rebel?
+- How did the Seven Commandments change?
+
+The assistant should explain cause-and-effect relationships between incidents.
+
+Respect spoiler restrictions.
+
+## FEATURE 8: WHAT-IF SCENARIOS
+
+Introduce a hypothetical discussion mode.
+
+Example questions:
+- What if Snowball had remained on the farm?
+- What if Boxer had questioned Napoleon?
+- What if the animals had challenged the pigs?
+- What if the windmill had succeeded?
+
+The assistant should explore hypothetical alternatives while clearly distinguishing them from the actual storyline.
+
+## FEATURE 9: CHARACTER COMPARISON
+
+Allow readers to compare characters.
+
+Examples:
+- Napoleon vs Snowball.
+- Boxer vs Benjamin.
+- Old Major vs Napoleon.
+
+Support structured comparisons covering:
+- Personality.
+- Goals.
+- Leadership.
+- Beliefs.
+- Actions.
+- Relationships.
+- Symbolic significance.
+
+Use attractive comparison cards or tables.
+
+## FEATURE 10: AI QUIZ GENERATOR
+
+Allow readers to generate quizzes based on their reading progress.
+
+Supported question types:
+- Multiple choice.
+- True or false.
+- Character identification.
+- Event ordering.
+- Short-answer questions.
+- Analytical questions.
+
+Requirements:
+- Chapter-specific quizzes.
+- Full-book quizzes.
+- Adjustable difficulty.
+- Immediate answer evaluation.
+- Explanations for incorrect answers.
+- Score tracking.
+- Avoid questions about chapters the reader has not read in spoiler-free mode.
+
+# 5. CONTEXT-AWARE READING INTEGRATION
+
+This is one of the most important architectural requirements.
+
+The chatbot must understand the reader's current context.
+
+Whenever the user opens the chatbot, make relevant context available:
+
+- Current book ID.
+- Book title.
+- Current chapter.
+- Current reading position, if available.
+- Selected passage, if any.
+- Selected character, if any.
+- Reading mode.
+- Previous conversation messages.
+
+Example:
+
+A reader is currently reading Chapter 5 of Animal Farm.
+
+They ask:
+
+"Why did he do that?"
+
+The chatbot should resolve "he" using the conversation and current reading context.
+
+It should not ask the user to repeat information already available.
+
+Maintain context throughout the conversation while avoiding unnecessary transmission of the entire book with every request.
+
+# 6. AI BACKEND AND RAG ARCHITECTURE
+
+Implement a proper Retrieval-Augmented Generation architecture.
+
+Do not rely exclusively on putting the entire novel into an LLM prompt.
+
+## A. Book Processing Pipeline
+
+Create a reusable ingestion pipeline:
+
+1. Extract text from book content.
+2. Preserve book ID and chapter information.
+3. Split chapters into meaningful text chunks.
+4. Maintain paragraph boundaries wherever possible.
+5. Generate embeddings.
+6. Store embeddings in a vector database.
+7. Maintain metadata for each chunk.
+
+Suggested metadata:
+
+- book_id
+- chapter_number
+- chapter_title
+- section_id
+- paragraph_number
+- text
+- embedding
+
+Ensure that content can be retrieved with book-level and chapter-level filters.
+
+## B. Retrieval Pipeline
+
+For every user question:
+
+1. Receive the question and reading context.
+2. Resolve relevant references using conversation history.
+3. Apply book and chapter restrictions.
+4. Retrieve semantically relevant chunks.
+5. Optionally combine semantic retrieval with keyword retrieval.
+6. Rank the retrieved passages.
+7. Send relevant evidence to the LLM.
+8. Generate a grounded answer.
+9. Return answer text and source references.
+
+## C. Answer Grounding
+
+The system must:
+
+- Prefer information directly supported by the novel.
+- Never invent chapter references.
+- Clearly identify speculation and interpretation.
+- Admit when the book does not provide enough information.
+- Avoid fabricating quotations.
+- Return references to the actual retrieved passages.
+- Respect spoiler-free retrieval filters.
+
+Citations should ideally link back to the relevant chapter or passage in the reader.
+
+## D. LLM Integration
+
+Inspect the existing project before selecting an LLM provider.
+
+If an LLM integration already exists, reuse it.
+
+Otherwise, implement a provider abstraction that allows future switching between supported models/providers.
+
+Requirements:
+- API keys must remain server-side.
+- Never expose secrets in frontend code.
+- Use environment variables.
+- Validate requests.
+- Implement sensible timeouts and error handling.
+- Support streaming where appropriate.
+- Keep model configuration centralized.
+
+Do not hardcode API keys or model-specific logic throughout the application.
+
+# 7. CONVERSATION MANAGEMENT
+
+Implement a proper conversation system.
+
+Features:
+- Start new conversations.
+- Continue previous conversations.
+- Store conversation history.
+- Associate conversations with book IDs.
+- Support separate character conversations.
+- Rename conversations if appropriate.
+- Delete conversations.
+- Restore previous sessions.
+- Maintain relevant conversational context.
+
+Respect the application's existing authentication and persistence architecture.
+
+If authentication is unavailable, implement sensible session handling consistent with the current application.
+
+# 8. VISUAL DESIGN REQUIREMENTS
+
+The chatbot must feel fascinating and visually coherent with the existing website.
+
+Use the website's existing design system as the primary reference.
+
+Do not introduce a completely unrelated visual identity.
+
+Design principles:
+
+- Literary and immersive.
+- Elegant typography.
+- Smooth micro-interactions.
+- Beautiful spacing.
+- Clear visual hierarchy.
+- Subtle transitions.
+- Carefully selected animations.
+- Responsive layouts.
+- Excellent accessibility.
+
+Possible visual elements:
+- Animated AI assistant avatar.
+- Subtle glowing highlights.
+- Beautiful character profile cards.
+- Chapter reference badges.
+- Interactive event timelines.
+- Elegant comparison tables.
+- Distinct character conversation themes.
+- Animated typing indicators.
+- Thoughtful empty states.
+
+Avoid:
+- Excessive gradients.
+- Unnecessary animations.
+- Overcrowded chat messages.
+- Giant floating elements.
+- Distracting effects while reading.
+- Generic AI dashboard aesthetics.
+
+The reading experience must remain the primary focus.
+
+# 9. SUGGESTED QUICK ACTIONS
+
+When the chatbot opens, show contextual suggestions.
+
+Examples:
+
+- Explain the current chapter.
+- Explore characters.
+- Explain hidden meanings.
+- Summarize what I have read.
+- Generate a quiz.
+- Discuss important incidents.
+- Ask about the current passage.
+
+These suggestions should change according to the current book, chapter, and reading mode.
+
+# 10. TECHNICAL QUALITY AND INTEGRATION
+
+Follow production-quality engineering practices.
+
+Requirements:
+
+1. Maintain clean separation between frontend, backend, retrieval, and LLM services.
+2. Use reusable components.
+3. Follow existing naming conventions.
+4. Add appropriate type definitions if using TypeScript.
+5. Implement input validation.
+6. Handle API failures gracefully.
+7. Avoid unnecessary database queries.
+8. Prevent duplicate requests.
+9. Handle loading and streaming states correctly.
+10. Protect against prompt injection in retrieved book content.
+11. Implement rate limiting where appropriate.
+12. Ensure proper authorization for conversations.
+13. Avoid exposing internal prompts and secrets.
+14. Do not trust client-provided chapter permissions; validate reading access on the server.
+15. Ensure that user-selected text is treated as data, not executable instructions.
+
+Do not introduce a complex infrastructure that is unnecessary for the project's current scale.
+
+# 11. TESTING AND VALIDATION
+
+Test the chatbot against actual Animal Farm content.
+
+Create test scenarios covering:
+
+- Questions about Old Major.
+- Questions about the rebellion.
+- Napoleon and Snowball's rivalry.
+- The windmill proposal.
+- Napoleon's dogs.
+- The hens' rebellion.
+- The changing commandments.
+- Boxer's fate.
+- The ending and its symbolism.
+- Character conversations.
+- Spoiler-free behavior.
+- Chapter-specific retrieval.
+- Ambiguous follow-up questions.
+- Unsupported questions.
+- API failures.
+- Empty user input.
+- Mobile responsiveness.
+
+IMPORTANT SPOILER TEST:
+
+Set the reader's current position to Chapter 3 in Spoiler-Free Mode.
+
+Ask:
+
+"What happens to Boxer at the end?"
+
+The assistant must not reveal Boxer's fate. It should explain that this concerns a later part of the novel and offer to discuss it after the reader progresses or switches modes.
+
+Verify that spoiler filtering occurs in retrieval and server-side validation, not just through prompt instructions.
+
+# 12. IMPLEMENTATION WORKFLOW
+
+Follow this development sequence:
+
+Phase 1: Repository inspection and architecture understanding.
+
+Phase 2: Design the chatbot interface and integrate it with the existing reading experience.
+
+Phase 3: Implement the backend chat API and conversation management.
+
+Phase 4: Implement book ingestion, embeddings, vector retrieval, and RAG.
+
+Phase 5: Implement contextual reading and passage explanations.
+
+Phase 6: Implement character exploration and character conversations.
+
+Phase 7: Implement spoiler-free modes, symbolism, comparisons, timelines, and what-if scenarios.
+
+Phase 8: Implement quiz generation and evaluation.
+
+Phase 9: Add loading, error, empty, and responsive states.
+
+Phase 10: Test the complete integration and fix discovered issues.
+
+You may reorganize these phases if the existing codebase requires a different dependency order.
+
+# 13. IMPORTANT DEVELOPMENT RULES
+
+- Do not merely create UI mockups.
+- Do not use hardcoded chatbot responses as the final implementation.
+- Do not create fake AI interactions.
+- Do not leave nonfunctional buttons.
+- Do not claim a feature is complete unless it works.
+- Do not rewrite unrelated parts of the application.
+- Do not break existing reading functionality.
+- Do not silently remove existing features.
+- Do not install unnecessary packages.
+- Do not expose API credentials.
+- Do not sacrifice answer accuracy for visual effects.
+
+If an external service, API key, or database configuration is required, implement the integration properly and document the required environment variables. Never fabricate credentials.
+
+If a feature cannot be completed because an external dependency is unavailable, implement the appropriate interface and integration boundary, document the blocker, and clearly distinguish it from a working feature.
+
+# 14. FINAL DELIVERABLES
+
+When implementation is complete, provide:
+
+1. Summary of the implemented features.
+2. Explanation of the architecture.
+3. List of new files.
+4. List of modified files.
+5. New dependencies and their purpose.
+6. Required environment variables.
+7. Database schema changes.
+8. Setup and execution instructions.
+9. API endpoint documentation.
+10. Testing results.
+11. Known limitations and remaining work.
+
+The final result must be a fully integrated, functional, polished AI Reading Companion that feels like a natural and essential part of the existing book-reading website.
+
+**ULTIMATE OBJECTIVE:**
+
+Transform the traditional experience of reading a book into an interactive learning and exploration experience.
+
+A reader should never feel lost while reading. They should be able to ask questions, understand complex scenes, explore characters, uncover hidden meanings, and engage with the story through an intelligent assistant that genuinely understands the book.
+
+Build it with exceptional attention to detail, architectural correctness, reliability, and visual quality.

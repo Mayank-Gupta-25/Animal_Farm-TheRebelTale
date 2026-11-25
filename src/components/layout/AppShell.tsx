@@ -2,6 +2,8 @@ import { Outlet, useLocation, Link } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { LoadingScreen } from '@/components/LoadingScreen/LoadingScreen';
 import { FarmCanvas } from '@/three/FarmScene/FarmCanvas';
+import { FloatingCompanionButton } from '@/components/AICompanion/FloatingCompanionButton';
+import { AIReadingCompanionDrawer } from '@/components/AICompanion/AIReadingCompanionDrawer';
 
 export function AppShell() {
   const location = useLocation();
@@ -25,6 +27,10 @@ export function AppShell() {
       >
         <Outlet />
       </main>
+
+      {/* AI Reading Companion Trigger & Slide-Over Drawer */}
+      <FloatingCompanionButton />
+      <AIReadingCompanionDrawer />
 
       {/* Editorial Footer (Hidden on fullscreen 3D /explore canvas) */}
       {!isExploreRoute && (
