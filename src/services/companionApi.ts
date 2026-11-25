@@ -19,7 +19,27 @@ export interface CompanionHealthResponse {
   liveLlmConfigured: boolean;
 }
 
-const API_BASE = '/api/companion';
+/**
+ * Resolves the Companion API base URL:
+ * - Production (Vercel -> Render): Uses `VITE_API_BASE_URL` (e.g. `https://animal-farm-api.onrender.com`),
+ *   safely normalizing trailing slashes or accidental `/api` suffixes.
+ * - Local Development: Falls back to `/api/companion` (proxied by Vite to `http://127.0.0.1:3001`).
+ */
+function resolveApiBase(): string {
+  const rawBase = (import.meta.env.VITE_API_BASE_URL ?? '').trim();
+  if (!rawBase) {
+    return '/api/companion';
+  }
+
+  const normalizedOrigin = rawBase
+    .replace(/\/+$/, '')
+    .replace(/\/api\/companion$/i, '')
+    .replace(/\/api$/i, '');
+
+  return `${normalizedOrigin}/api/companion`;
+}
+
+export const COMPANION_API_BASE = resolveApiBase();
 
 function getLocalHealthFallback(): CompanionHealthResponse {
   return {
@@ -34,16 +54,17 @@ function getLocalHealthFallback(): CompanionHealthResponse {
 
 export async function fetchCompanionHealth(): Promise<CompanionHealthResponse> {
   try {
-    const response = await fetch(`${API_BASE}/health`, {
+    const response = await fetch(`${COMPANION_API_BASE}/health`, {
       method: 'GET',
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(15000),
     });
 
     if (response.ok) {
       return (await response.json()) as CompanionHealthResponse;
     }
   } catch {
-    // Backend server is not running or unreachable
+    // Backend server is cold-starting, offline, or unreachable
   }
 
   return getLocalHealthFallback();
@@ -53,10 +74,14 @@ export async function postCompanionChat(
   payload: CompanionChatRequest
 ): Promise<CompanionChatResponse> {
   try {
-    const response = await fetch(`${API_BASE}/chat`, {
+    const response = await fetch(`${COMPANION_API_BASE}/chat`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(30000),
     });
 
     if (response.ok) {
@@ -73,7 +98,7 @@ export async function postCompanionChat(
     );
   }
 
-  // Seamless client-side fallback: works offline, keyless, and without backend dependencies
+  // Seamless client-side fallback: works offline, keyless, and during backend cold starts
   return localSynthesizeReply(payload);
 }
 
@@ -81,10 +106,14 @@ export async function postCompanionQuiz(
   payload: CompanionQuizRequest
 ): Promise<CompanionQuizResponse> {
   try {
-    const response = await fetch(`${API_BASE}/quiz`, {
+    const response = await fetch(`${COMPANION_API_BASE}/quiz`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
       body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(25000),
     });
 
     if (response.ok) {

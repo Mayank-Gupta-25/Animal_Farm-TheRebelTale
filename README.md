@@ -120,14 +120,15 @@ npm run dev:client   # Vite dev server on http://localhost:5173 (proxies /api ->
 # Run full TypeScript check across frontend (tsconfig.app.json) and server (tsconfig.server.json)
 npm run lint
 
-# Build the production frontend bundle into dist/
-npm run build
+# Build the production frontend bundle into dist/ (used by Vercel)
+npm run build:client
+
+# Type-check server only without bundling Three.js assets (used by Render)
+npm run build:server
 ```
 
-### Production Deployment (Persistent Node.js Server vs. Static Hosting)
-- **Persistent Node.js Hosting (Recommended — Render, Railway, Fly.io, AWS ECS, DigitalOcean App Platform, VPS):**
-  1. Run `npm ci && npm run build` during the build step.
-  2. Set `NODE_ENV=production` and configure `.env` variables (`PORT`, `GEMINI_API_KEY` or `OPENAI_API_KEY`, `ALLOWED_ORIGINS`).
-  3. Start the unified server with `npm start` (`tsx server/index.ts`). Express serves both `/api/companion/*` and the compiled static frontend from `dist/` with SPA fallback routing.
-- **Split Hosting (Static Frontend + Separate API Host):**
-  - If hosting `dist/` on a static CDN (Vercel, Netlify, Cloudflare Pages), deploy `server/index.ts` as a Node.js service or serverless function and route `/api/companion/*` requests to that backend service.
+### Production Deployment (Vercel Frontend + Render Backend)
+See **[`DEPLOYMENT.md`](./DEPLOYMENT.md)** for complete step-by-step instructions:
+- **Backend on Render ([`render.yaml`](./render.yaml)):** Runs `npm install && npm run build:server` and starts with `npm run start:server` (`tsx server/index.ts`), binding to Render's `PORT` and validating `ALLOWED_ORIGINS`.
+- **Frontend on Vercel ([`vercel.json`](./vercel.json)):** Runs `npm run build:client`, serves `dist/` with SPA deep-link rewrites, and connects to Render via `VITE_API_BASE_URL`.
+- **Unified Single-Server Mode:** You can also run `npm run build && npm start` on a single Node.js host; if `dist/` exists, `server/index.ts` serves both `/api/companion/*` and the compiled SPA.

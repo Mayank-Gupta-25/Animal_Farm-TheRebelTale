@@ -37,8 +37,29 @@ export function getActiveProviderStatus(): {
   modelName: string;
   liveLlmConfigured: boolean;
 } {
+  const preferredProvider = (process.env.LLM_PROVIDER || 'auto')
+    .trim()
+    .toLowerCase();
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  if (geminiKey) {
+  const openaiKey = process.env.OPENAI_API_KEY?.trim();
+
+  if (preferredProvider === 'offline' || preferredProvider === 'deterministic') {
+    return {
+      provider: 'deterministic-fallback',
+      modelName: 'Deterministic Literary Synthesizer (Local Book Engine)',
+      liveLlmConfigured: false,
+    };
+  }
+
+  if (preferredProvider === 'openai' && openaiKey) {
+    return {
+      provider: 'llm-openai',
+      modelName: process.env.OPENAI_MODEL?.trim() || 'gpt-4o-mini',
+      liveLlmConfigured: true,
+    };
+  }
+
+  if ((preferredProvider === 'gemini' || preferredProvider === 'auto') && geminiKey) {
     return {
       provider: 'llm-gemini',
       modelName: process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash',
@@ -46,7 +67,6 @@ export function getActiveProviderStatus(): {
     };
   }
 
-  const openaiKey = process.env.OPENAI_API_KEY?.trim();
   if (openaiKey) {
     return {
       provider: 'llm-openai',
