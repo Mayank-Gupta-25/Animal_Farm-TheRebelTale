@@ -82,4 +82,3 @@ npm run dev
 
 *No API key is required to run the project locally—if `GEMINI_API_KEY` and `OPENAI_API_KEY` are left blank in `.env`, The Reading Companion automatically runs using its built-in local Literary Synthesizer.*
 
-For cloud deployment instructions (Vercel + Render), see **[DEPLOYMENT.md](./DEPLOYMENT.md)**.
